@@ -1,0 +1,16 @@
+{
+  "name": "predictchain-contracts",
+  "version": "1.0.0",
+  "description": "PredictChain smart contracts",
+  "scripts": {
+    "compile": "hardhat compile",
+    "deploy:testnet": "hardhat run scripts/deploy.js --network vechain_testnet",
+    "deploy:mainnet": "hardhat run scripts/deploy.js --network vechain_mainnet"
+  },
+  "devDependencies": {
+    "hardhat": "^2.22.15",
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "@vechain/sdk-hardhat-plugin": "^1.0.0",
+    "dotenv": "^16.0.0"
+  }
+}

@@ -1,0 +1,246 @@
+/* ============================================
+   AUTH MODAL STYLES
+   ============================================ */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.modal-overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.modal {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  width: 100%;
+  max-width: 420px;
+  max-height: 92vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+  transform: translateY(16px) scale(0.98);
+  transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  position: relative;
+}
+
+.modal-overlay.open .modal {
+  transform: translateY(0) scale(1);
+}
+
+/* Close button */
+.modal-close {
+  position: absolute;
+  top: 16px; right: 16px;
+  width: 30px; height: 30px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  background: var(--surface2);
+  color: var(--muted);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px;
+  transition: all var(--transition);
+  z-index: 2;
+}
+.modal-close:hover { color: var(--text); border-color: var(--border2); }
+
+/* Header */
+.modal-header {
+  padding: 32px 28px 0;
+  text-align: center;
+}
+
+.modal-icon {
+  width: 52px; height: 52px;
+  border-radius: var(--radius-md);
+  background: var(--accent-bg);
+  border: 1.5px solid var(--accent-border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  margin: 0 auto 16px;
+}
+
+.modal-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+  margin-bottom: 6px;
+}
+
+.modal-subtitle {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.55;
+  margin-bottom: 0;
+}
+
+/* Market context pill */
+.modal-market-ctx {
+  margin: 16px 28px 0;
+  background: var(--surface2);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ctx-icon {
+  width: 32px; height: 32px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.ctx-text { font-size: 13px; line-height: 1.4; }
+.ctx-text strong { font-weight: 600; display: block; color: var(--text); }
+.ctx-text span { color: var(--muted); font-size: 12px; }
+
+/* Body */
+.modal-body {
+  padding: 20px 28px 28px;
+}
+
+/* Tabs */
+.modal-tabs {
+  display: flex;
+  background: var(--surface2);
+  border-radius: var(--radius-md);
+  padding: 4px;
+  gap: 4px;
+  margin-bottom: 20px;
+}
+
+.modal-tab {
+  flex: 1;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  transition: all var(--transition);
+}
+
+.modal-tab.active {
+  background: var(--bg2);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Form */
+.modal-form { display: flex; flex-direction: column; gap: 14px; }
+
+/* Wallet section */
+.wallet-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.wallet-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  transition: all var(--transition);
+  text-align: left;
+}
+
+.wallet-btn:hover {
+  border-color: var(--border2);
+  background: var(--surface2);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.wallet-btn.vechain {
+  border-color: var(--accent-border);
+  background: var(--accent-bg);
+}
+.wallet-btn.vechain:hover {
+  border-color: var(--accent);
+  box-shadow: 0 4px 16px rgba(10,207,151,0.15);
+}
+
+.wallet-icon {
+  width: 36px; height: 36px;
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.wallet-icon.vc { background: var(--accent); color: #fff; }
+.wallet-icon.google { background: #fff; border: 1px solid #e5e7eb; }
+
+.wallet-info { flex: 1; }
+.wallet-name { font-size: 14px; font-weight: 700; color: var(--text); }
+.wallet-desc { font-size: 11px; color: var(--muted); margin-top: 1px; }
+
+.wallet-arrow { color: var(--muted); font-size: 14px; }
+
+/* Submit button */
+.btn-modal-submit {
+  width: 100%;
+  padding: 13px;
+  border-radius: var(--radius-md);
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  transition: all var(--transition);
+  margin-top: 4px;
+}
+.btn-modal-submit:hover {
+  background: var(--accent-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px rgba(10,207,151,0.35);
+}
+
+/* Footer note */
+.modal-note {
+  text-align: center;
+  font-size: 12px;
+  color: var(--faint);
+  margin-top: 14px;
+  line-height: 1.5;
+}
+
+.modal-note a { color: var(--accent); font-weight: 500; }
+
+/* Responsive */
+@media (max-width: 480px) {
+  .modal { border-radius: var(--radius-lg); }
+  .modal-header { padding: 24px 20px 0; }
+  .modal-body { padding: 16px 20px 24px; }
+  .modal-market-ctx { margin: 12px 20px 0; }
+}

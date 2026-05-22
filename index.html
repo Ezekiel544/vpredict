@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vetpredict — Predict. Win. Earn.</title>
+  <meta name="description" content="The most exciting prediction market built on VeChain. Predict sports, crypto, entertainment and earn real rewards." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="styles/globals.css" />
+  <link rel="stylesheet" href="styles/navbar.css" />
+  <link rel="stylesheet" href="styles/modal.css" />
+  <link rel="stylesheet" href="styles/home.css" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     NAVBAR
+═══════════════════════════════════════════ -->
+<nav class="navbar">
+  <div class="container navbar-inner">
+
+    <!-- Logo -->
+    <a href="#" class="navbar-logo">
+      <div class="logo-mark">🎯</div>
+      <span>PredictChain</span>
+    </a>
+
+    <!-- Desktop nav links -->
+    <ul class="navbar-links">
+      <li>
+        <a href="#markets" class="active">
+          <span>📊</span> Markets
+          <span class="live-dot"></span>
+        </a>
+      </li>
+      <li><a href="#leaderboard"><span>🏆</span> Leaderboard</a></li>
+      <li><a href="#how"><span>💡</span> How it Works</a></li>
+    </ul>
+
+    <!-- Right actions -->
+    <div class="navbar-actions">
+      <!-- Theme toggle -->
+      <button class="theme-toggle" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">
+        <span id="themeIcon">🌙</span>
+      </button>
+
+      <button class="btn btn-outline btn-sm hide-mobile" onclick="openModal('login')">Log In</button>
+      <button class="btn btn-primary btn-sm" onclick="openModal('signup')">Get Started</button>
+
+      <!-- Mobile hamburger -->
+      <button class="navbar-hamburger" id="hamburger" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Drawer -->
+<div class="mobile-drawer" id="mobileDrawer">
+  <a href="#markets" onclick="closeDrawer()"><span>📊</span> Markets</a>
+  <a href="#leaderboard" onclick="closeDrawer()"><span>🏆</span> Leaderboard</a>
+  <a href="#how" onclick="closeDrawer()"><span>💡</span> How it Works</a>
+  <div class="drawer-divider"></div>
+  <div class="drawer-actions">
+    <button class="btn btn-outline w-full" onclick="closeDrawer();openModal('login')">Log In</button>
+    <button class="btn btn-primary w-full" onclick="closeDrawer();openModal('signup')">Get Started Free</button>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════ -->
+<main class="page-home">
+  <section class="hero">
+    <div class="container">
+
+      <div class="hero-eyebrow">
+        <span class="live-dot"></span>
+        2,841 predictions live right now
+      </div>
+
+      <h1>
+        Predict Anything.<br />
+        Earn <span class="highlight">Real Money.</span>
+      </h1>
+
+      <p class="hero-desc">
+        Turn your knowledge of sports, crypto, music and trending moments
+        into earnings — powered by VeChain blockchain.
+        No crypto experience needed.
+      </p>
+
+      <div class="hero-actions">
+        <button class="btn btn-primary btn-lg" onclick="openModal('signup')">
+          🚀 Start Predicting Free
+        </button>
+        <a href="#markets" class="btn btn-outline btn-lg">
+          Browse Markets
+        </a>
+      </div>
+
+      <!-- Stats -->
+      <div class="hero-stats-wrap">
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="hero-stat-value">$2.4M</span>
+            <span class="hero-stat-label">Total Pool</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-value">48K+</span>
+            <span class="hero-stat-label">Predictors</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-value">12K+</span>
+            <span class="hero-stat-label">Markets Resolved</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-value">98%</span>
+            <span class="hero-stat-label">Payout Rate</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── LIVE TICKER ─────────────────────────── -->
+  <div class="ticker-bar">
+    <div class="ticker-track" id="tickerTrack">
+      <div class="ticker-item"><span class="ticker-cat">⚽ Sports</span> Will Nigeria qualify for AFCON 2025? <span class="ticker-pct-yes">71% YES</span></div>
+      <div class="ticker-item">·</div>
+      <div class="ticker-item"><span class="ticker-cat">₿ Crypto</span> Will Bitcoin hit $120k by March? <span class="ticker-pct-yes">54% YES</span></div>
+      <div class="ticker-item">·</div>
+      <div class="ticker-item"><span class="ticker-cat">🎵 Music</span> Will Burna Boy drop an album in Q1? <span class="ticker-pct-no">41% YES</span></div>
+      <div class="ticker-item">·</div>
+      <div class="ticker-item"><span class="ticker-cat">🗳️ Politics</span> Will APC win Lagos gubernatorial? <span class="ticker-pct-yes">67% YES</span></div>
+      <div class="ticker-item">·</div>
+      <div class="ticker-item"><span class="ticker-cat">🔥 Trending</span> Will Elon Musk tweet about VeChain? <span class="ticker-pct-no">22% YES</span></div>
+      <div class="ticker-item">·</div>
+      <div class="ticker-item"><span class="ticker-cat">⚽ Sports</span> Will Man City win UCL this season? <span class="ticker-pct-yes">62% YES</span></div>
+      <div class="ticker-item">·</div>
+      <!-- duplicate for seamless loop -->
+      <div class="ticker-item"><span class="ticker-cat">⚽ Sports</span> Will Nigeria qualify for AFCON 2025? <span class="ticker-pct-yes">71% YES</span></div>
+      <div class="ticker-item">·</div>
+      <div class="ticker-item"><span class="ticker-cat">₿ Crypto</span> Will Bitcoin hit $120k by March? <span class="ticker-pct-yes">54% YES</span></div>
+      <div class="ticker-item">·</div>
+      <div class="ticker-item"><span class="ticker-cat">🎵 Music</span> Will Burna Boy drop an album in Q1? <span class="ticker-pct-no">41% YES</span></div>
+      <div class="ticker-item">·</div>
+      <div class="ticker-item"><span class="ticker-cat">🗳️ Politics</span> Will APC win Lagos gubernatorial? <span class="ticker-pct-yes">67% YES</span></div>
+      <div class="ticker-item">·</div>
+      <div class="ticker-item"><span class="ticker-cat">🔥 Trending</span> Will Elon Musk tweet about VeChain? <span class="ticker-pct-no">22% YES</span></div>
+      <div class="ticker-item">·</div>
+      <div class="ticker-item"><span class="ticker-cat">⚽ Sports</span> Will Man City win UCL this season? <span class="ticker-pct-yes">62% YES</span></div>
+    </div>
+  </div>
+
+
+  <!-- ─── MARKETS SECTION ─────────────────────── -->
+  <section class="section" id="markets">
+    <div class="container">
+
+      <div class="section-header">
+        <div>
+          <div class="section-title">🔥 Live Markets</div>
+          <div class="section-sub">Browse and predict on what's happening right now</div>
+        </div>
+        <a href="#" class="view-all-link">View all →</a>
+      </div>
+
+      <!-- Category pills -->
+      <div class="category-pills">
+        <div class="cat-pill active" onclick="filterCat(this, 'all')">🔥 All</div>
+        <div class="cat-pill" onclick="filterCat(this, 'sports')">⚽ Sports</div>
+        <div class="cat-pill" onclick="filterCat(this, 'crypto')">₿ Crypto</div>
+        <div class="cat-pill" onclick="filterCat(this, 'entertainment')">🎵 Entertainment</div>
+        <div class="cat-pill" onclick="filterCat(this, 'politics')">🗳️ Politics</div>
+        <div class="cat-pill" onclick="filterCat(this, 'meme')">🔥 Memes</div>
+        <div class="cat-pill" onclick="filterCat(this, 'gaming')">🎮 Gaming</div>
+      </div>
+
+      <!-- Markets grid -->
+      <div class="markets-grid" id="marketsGrid">
+
+        <!-- Featured -->
+        <div class="market-card featured" data-cat="sports" onclick="openModal('signup','Will the Super Eagles win AFCON 2025?')">
+          <div class="market-card-top">
+            <span class="badge badge-blue">⚽ Sports</span>
+            <span class="market-timer urgent">⏰ Closes in 2h 14m</span>
+          </div>
+          <div class="market-question">Will the Super Eagles win AFCON 2025?</div>
+          <div class="market-bar-wrap">
+            <div class="market-bar"><div class="market-bar-fill" style="width:68%"></div></div>
+            <div class="market-odds"><span class="odds-yes">YES · 68%</span><span class="odds-no">NO · 32%</span></div>
+          </div>
+          <div class="market-card-footer">
+            <div class="market-pool">Pool: <strong>₦8.7M</strong> · 3,241 predictors</div>
+            <button class="predict-btn-card" onclick="event.stopPropagation();openModal('signup','Will the Super Eagles win AFCON 2025?')">Predict →</button>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="market-card" data-cat="crypto" onclick="openModal('signup','Will Bitcoin close above $100k this week?')">
+          <div class="market-card-top">
+            <span class="badge badge-green">₿ Crypto</span>
+            <span class="market-timer">⏰ 3 days left</span>
+          </div>
+          <div class="market-question">Will Bitcoin close above $100k this week?</div>
+          <div class="market-bar-wrap">
+            <div class="market-bar"><div class="market-bar-fill" style="width:54%"></div></div>
+            <div class="market-odds"><span class="odds-yes">YES · 54%</span><span class="odds-no">NO · 46%</span></div>
+          </div>
+          <div class="market-card-footer">
+            <div class="market-pool">Pool: <strong>$42,800</strong></div>
+            <button class="predict-btn-card" onclick="event.stopPropagation();openModal('signup','Will Bitcoin close above $100k this week?')">Predict →</button>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="market-card" data-cat="entertainment" onclick="openModal('signup','Will Davido release a single before Wizkid?')">
+          <div class="market-card-top">
+            <span class="badge badge-purple">🎵 Music</span>
+            <span class="market-timer">⏰ 5 days left</span>
+          </div>
+          <div class="market-question">Will Davido release a new single before Wizkid?</div>
+          <div class="market-bar-wrap">
+            <div class="market-bar"><div class="market-bar-fill" style="width:47%"></div></div>
+            <div class="market-odds"><span class="odds-yes">YES · 47%</span><span class="odds-no">NO · 53%</span></div>
+          </div>
+          <div class="market-card-footer">
+            <div class="market-pool">Pool: <strong>₦1.2M</strong></div>
+            <button class="predict-btn-card" onclick="event.stopPropagation();openModal('signup','Will Davido release a single before Wizkid?')">Predict →</button>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="market-card" data-cat="crypto" onclick="openModal('signup','Will Ethereum flip Bitcoin in market cap by 2026?')">
+          <div class="market-card-top">
+            <span class="badge badge-green">₿ Crypto</span>
+            <span class="market-timer">⏰ 9 months left</span>
+          </div>
+          <div class="market-question">Will Ethereum flip Bitcoin in market cap by 2026?</div>
+          <div class="market-bar-wrap">
+            <div class="market-bar"><div class="market-bar-fill" style="width:29%"></div></div>
+            <div class="market-odds"><span class="odds-yes">YES · 29%</span><span class="odds-no">NO · 71%</span></div>
+          </div>
+          <div class="market-card-footer">
+            <div class="market-pool">Pool: <strong>$128K</strong></div>
+            <button class="predict-btn-card" onclick="event.stopPropagation();openModal('signup','Will Ethereum flip Bitcoin in market cap by 2026?')">Predict →</button>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="market-card" data-cat="politics" onclick="openModal('signup','Will Tinubu be re-elected as Nigeria President in 2027?')">
+          <div class="market-card-top">
+            <span class="badge badge-yellow">🗳️ Politics</span>
+            <span class="market-timer">⏰ 2 years left</span>
+          </div>
+          <div class="market-question">Will Tinubu be re-elected as Nigeria's President in 2027?</div>
+          <div class="market-bar-wrap">
+            <div class="market-bar"><div class="market-bar-fill" style="width:51%"></div></div>
+            <div class="market-odds"><span class="odds-yes">YES · 51%</span><span class="odds-no">NO · 49%</span></div>
+          </div>
+          <div class="market-card-footer">
+            <div class="market-pool">Pool: <strong>₦3.4M</strong></div>
+            <button class="predict-btn-card" onclick="event.stopPropagation();openModal('signup','Will Tinubu be re-elected as Nigeria President in 2027?')">Predict →</button>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="market-card" data-cat="meme" onclick="openModal('signup','Will Elon Musk tweet about a Nigerian crypto project this month?')">
+          <div class="market-card-top">
+            <span class="badge badge-orange">🔥 Trending</span>
+            <span class="market-timer urgent">⏰ Closes in 6h</span>
+          </div>
+          <div class="market-question">Will Elon Musk tweet about a Nigerian crypto project this month?</div>
+          <div class="market-bar-wrap">
+            <div class="market-bar"><div class="market-bar-fill" style="width:18%"></div></div>
+            <div class="market-odds"><span class="odds-yes">YES · 18%</span><span class="odds-no">NO · 82%</span></div>
+          </div>
+          <div class="market-card-footer">
+            <div class="market-pool">Pool: <strong>₦420K</strong></div>
+            <button class="predict-btn-card" onclick="event.stopPropagation();openModal('signup','Will Elon Musk tweet about a Nigerian crypto project this month?')">Predict →</button>
+          </div>
+        </div>
+
+        <!-- Card 7 -->
+        <div class="market-card" data-cat="gaming" onclick="openModal('signup','Will a Nigerian esports team qualify for a major tournament in 2026?')">
+          <div class="market-card-top">
+            <span class="badge badge-blue">🎮 Gaming</span>
+            <span class="market-timer">⏰ 4 months left</span>
+          </div>
+          <div class="market-question">Will a Nigerian esports team qualify for a major global tournament in 2026?</div>
+          <div class="market-bar-wrap">
+            <div class="market-bar"><div class="market-bar-fill" style="width:44%"></div></div>
+            <div class="market-odds"><span class="odds-yes">YES · 44%</span><span class="odds-no">NO · 56%</span></div>
+          </div>
+          <div class="market-card-footer">
+            <div class="market-pool">Pool: <strong>₦680K</strong></div>
+            <button class="predict-btn-card" onclick="event.stopPropagation();openModal('signup','Will a Nigerian esports team qualify for a major tournament in 2026?')">Predict →</button>
+          </div>
+        </div>
+
+        <!-- Card 8 -->
+        <div class="market-card" data-cat="entertainment" onclick="openModal('signup','Will Afrobeats win a Grammy in 2026?')">
+          <div class="market-card-top">
+            <span class="badge badge-purple">🎵 Music</span>
+            <span class="market-timer">⏰ 11 months left</span>
+          </div>
+          <div class="market-question">Will an Afrobeats artist win a Grammy Award in 2026?</div>
+          <div class="market-bar-wrap">
+            <div class="market-bar"><div class="market-bar-fill" style="width:73%"></div></div>
+            <div class="market-odds"><span class="odds-yes">YES · 73%</span><span class="odds-no">NO · 27%</span></div>
+          </div>
+          <div class="market-card-footer">
+            <div class="market-pool">Pool: <strong>₦2.1M</strong></div>
+            <button class="predict-btn-card" onclick="event.stopPropagation();openModal('signup','Will Afrobeats win a Grammy in 2026?')">Predict →</button>
+          </div>
+        </div>
+
+        <!-- Card 9 -->
+        <div class="market-card" data-cat="sports" onclick="openModal('signup','Will Real Madrid win La Liga 2025/26?')">
+          <div class="market-card-top">
+            <span class="badge badge-blue">⚽ Sports</span>
+            <span class="market-timer">⏰ 4 months left</span>
+          </div>
+          <div class="market-question">Will Real Madrid win La Liga 2025/26 season?</div>
+          <div class="market-bar-wrap">
+            <div class="market-bar"><div class="market-bar-fill" style="width:58%"></div></div>
+            <div class="market-odds"><span class="odds-yes">YES · 58%</span><span class="odds-no">NO · 42%</span></div>
+          </div>
+          <div class="market-card-footer">
+            <div class="market-pool">Pool: <strong>$87K</strong></div>
+            <button class="predict-btn-card" onclick="event.stopPropagation();openModal('signup','Will Real Madrid win La Liga 2025/26?')">Predict →</button>
+          </div>
+        </div>
+
+      </div>
+      <!-- end markets grid -->
+
+    </div>
+  </section>
+
+
+  <!-- ─── HOW IT WORKS ─────────────────────────── -->
+  <section class="section" id="how" style="background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-title">💡 How it Works</div>
+          <div class="section-sub">Start earning in under 5 minutes</div>
+        </div>
+      </div>
+      <div class="how-grid">
+        <div class="how-card">
+          <div class="how-step">Step 01</div>
+          <div class="how-icon">🔑</div>
+          <h3>Create Account</h3>
+          <p>Sign up with email, phone, or connect your VeChain wallet. No crypto knowledge needed — we handle everything.</p>
+        </div>
+        <div class="how-card">
+          <div class="how-step">Step 02</div>
+          <div class="how-icon">💳</div>
+          <h3>Fund Your Wallet</h3>
+          <p>Deposit via bank transfer, Paystack, Flutterwave, or USDT. Your balance displays in Naira — simple.</p>
+        </div>
+        <div class="how-card">
+          <div class="how-step">Step 03</div>
+          <div class="how-icon">🎯</div>
+          <h3>Pick a Market</h3>
+          <p>Browse thousands of live markets across sports, crypto, music and politics. Predict the outcome you believe in.</p>
+        </div>
+        <div class="how-card">
+          <div class="how-step">Step 04</div>
+          <div class="how-icon">💰</div>
+          <h3>Win & Withdraw</h3>
+          <p>Correct prediction? Winnings land instantly. Cash out to your bank account or mobile money anytime.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ─── LEADERBOARD ──────────────────────────── -->
+  <section class="section" id="leaderboard">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-title">🏆 Top Predictors</div>
+          <div class="section-sub">The best minds on the platform this week</div>
+        </div>
+        <a href="#" class="view-all-link" onclick="openModal('signup');return false;">Join the board →</a>
+      </div>
+      <div class="leaderboard-grid">
+
+        <!-- Weekly earners -->
+        <div class="lb-card">
+          <div class="lb-card-header">
+            <div class="lb-card-title">💰 Top Earners</div>
+            <div class="lb-period">This Week</div>
+          </div>
+          <div class="lb-row">
+            <div class="lb-rank r1">1</div>
+            <div class="lb-avatar" style="background:#FEF3C7;color:#D97706;">CK</div>
+            <div class="lb-info"><div class="lb-name">ChiefKing</div><div class="lb-meta">94% win rate · 82 predictions</div></div>
+            <div class="lb-value">+₦284K</div>
+          </div>
+          <div class="lb-row">
+            <div class="lb-rank r2">2</div>
+            <div class="lb-avatar" style="background:#F1F5F9;color:#64748B;">OA</div>
+            <div class="lb-info"><div class="lb-name">OracleAde</div><div class="lb-meta">88% win rate · 61 predictions</div></div>
+            <div class="lb-value">+₦196K</div>
+          </div>
+          <div class="lb-row">
+            <div class="lb-rank r3">3</div>
+            <div class="lb-avatar" style="background:#FEF3C7;color:#92400E;">ZP</div>
+            <div class="lb-info"><div class="lb-name">ZenPredictor</div><div class="lb-meta">81% win rate · 104 predictions</div></div>
+            <div class="lb-value">+₦142K</div>
+          </div>
+          <div class="lb-row">
+            <div class="lb-rank">4</div>
+            <div class="lb-avatar" style="background:#D1FAE5;color:#065F46;">NG</div>
+            <div class="lb-info"><div class="lb-name">NaijaGuru</div><div class="lb-meta">77% win rate · 93 predictions</div></div>
+            <div class="lb-value">+₦98K</div>
+          </div>
+          <div class="lb-row">
+            <div class="lb-rank">5</div>
+            <div class="lb-avatar" style="background:#EDE9FE;color:#5B21B6;">SP</div>
+            <div class="lb-info"><div class="lb-name">SportsProphet</div><div class="lb-meta">74% win rate · 57 predictions</div></div>
+            <div class="lb-value">+₦74K</div>
+          </div>
+        </div>
+
+        <!-- Win streaks -->
+        <div class="lb-card">
+          <div class="lb-card-header">
+            <div class="lb-card-title">🔥 Win Streaks</div>
+            <div class="lb-period">All Time</div>
+          </div>
+          <div class="lb-row">
+            <div class="lb-rank r1">1</div>
+            <div class="lb-avatar" style="background:#FEE2E2;color:#991B1B;">TK</div>
+            <div class="lb-info"><div class="lb-name">TheKnower</div><div class="lb-meta">24 correct in a row</div></div>
+            <div class="lb-value lb-streak">🔥 24</div>
+          </div>
+          <div class="lb-row">
+            <div class="lb-rank r2">2</div>
+            <div class="lb-avatar" style="background:#D1FAE5;color:#065F46;">AM</div>
+            <div class="lb-info"><div class="lb-name">AbdulMind</div><div class="lb-meta">19 correct in a row</div></div>
+            <div class="lb-value lb-streak">🔥 19</div>
+          </div>
+          <div class="lb-row">
+            <div class="lb-rank r3">3</div>
+            <div class="lb-avatar" style="background:#FEF3C7;color:#D97706;">KQ</div>
+            <div class="lb-info"><div class="lb-name">KingsQueen</div><div class="lb-meta">16 correct in a row</div></div>
+            <div class="lb-value lb-streak">🔥 16</div>
+          </div>
+          <div class="lb-row">
+            <div class="lb-rank">4</div>
+            <div class="lb-avatar" style="background:#EDE9FE;color:#5B21B6;">LX</div>
+            <div class="lb-info"><div class="lb-name">LagosXpert</div><div class="lb-meta">14 correct in a row</div></div>
+            <div class="lb-value lb-streak">🔥 14</div>
+          </div>
+          <div class="lb-row">
+            <div class="lb-rank">5</div>
+            <div class="lb-avatar" style="background:#FEE2E2;color:#991B1B;">BB</div>
+            <div class="lb-info"><div class="lb-name">BullishBayo</div><div class="lb-meta">12 correct in a row</div></div>
+            <div class="lb-value lb-streak">🔥 12</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ─── CTA ──────────────────────────────────── -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-box">
+        <h2>Your Knowledge<br/>Is Worth Money.</h2>
+        <p>Join 48,000+ predictors already earning on PredictChain. No crypto experience needed — just sign up and start.</p>
+        <div class="cta-actions">
+          <button class="btn btn-primary btn-lg" onclick="openModal('signup')">Create Free Account →</button>
+          <button class="btn btn-outline btn-lg" onclick="openModal('signup')">Connect VeChain Wallet</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ─── FOOTER ────────────────────────────────── -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-copy">© 2026 PredictChain. Built on VeChain. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="#">Terms</a>
+        <a href="#">Privacy</a>
+        <a href="#">Support</a>
+        <a href="#">About</a>
+      </div>
+    </div>
+  </footer>
+
+</main>
+
+
+<!-- ═══════════════════════════════════════════
+     AUTH MODAL
+═══════════════════════════════════════════ -->
+<div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+  <div class="modal" id="authModal">
+
+    <button class="modal-close" onclick="closeModal()">✕</button>
+
+    <!-- Header -->
+    <div class="modal-header">
+      <div class="modal-icon" id="modalIcon">🎯</div>
+      <h2 class="modal-title" id="modalTitle">Start Predicting</h2>
+      <p class="modal-subtitle" id="modalSubtitle">Create your free account and earn from your predictions.</p>
+    </div>
+
+    <!-- Market context (shown when triggered from a market card) -->
+    <div class="modal-market-ctx" id="marketCtx" style="display:none;">
+      <div class="ctx-icon">🎯</div>
+      <div class="ctx-text">
+        <strong id="ctxQuestion">Market</strong>
+        <span>Sign in to place your prediction</span>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="modal-body">
+
+      <!-- Tabs -->
+      <div class="modal-tabs">
+        <button class="modal-tab active" id="tabSignup" onclick="switchTab('signup')">Sign Up</button>
+        <button class="modal-tab" id="tabLogin" onclick="switchTab('login')">Log In</button>
+      </div>
+
+      <!-- ── WALLET / SOCIAL OPTIONS ── -->
+      <div class="wallet-section">
+
+        <!-- VeChain Wallet (primary for crypto users) -->
+        <button class="wallet-btn vechain" onclick="connectVeChain()">
+          <div class="wallet-icon vc">⛓</div>
+          <div class="wallet-info">
+            <div class="wallet-name">VeChain Wallet</div>
+            <div class="wallet-desc">Connect with VeWorld or Sync2</div>
+          </div>
+          <span class="wallet-arrow">→</span>
+        </button>
+
+        <!-- Google -->
+        <button class="wallet-btn" onclick="connectGoogle()">
+          <div class="wallet-icon google">
+            <svg width="18" height="18" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+              <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+            </svg>
+          </div>
+          <div class="wallet-info">
+            <div class="wallet-name">Continue with Google</div>
+            <div class="wallet-desc">Quick sign in — no wallet needed</div>
+          </div>
+          <span class="wallet-arrow">→</span>
+        </button>
+
+      </div>
+
+      <!-- Divider -->
+      <div class="divider">or use email</div>
+
+      <!-- ── EMAIL FORMS ── -->
+      <div id="signupForm">
+        <div class="modal-form">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input class="form-input" type="text" placeholder="Your full name" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email or Phone Number</label>
+            <input class="form-input" type="text" placeholder="email@example.com or +234..." />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input class="form-input" type="password" placeholder="Create a strong password" />
+          </div>
+          <button class="btn-modal-submit">Create Free Account →</button>
+        </div>
+        <p class="modal-note">
+          By signing up you agree to our <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.<br/>
+          Already have an account? <a href="#" onclick="switchTab('login')">Log in here</a>
+        </p>
+      </div>
+
+      <div id="loginForm" style="display:none;">
+        <div class="modal-form">
+          <div class="form-group">
+            <label class="form-label">Email or Phone Number</label>
+            <input class="form-input" type="text" placeholder="email@example.com or +234..." />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input class="form-input" type="password" placeholder="Your password" />
+          </div>
+          <button class="btn-modal-submit">Log In →</button>
+        </div>
+        <p class="modal-note">
+          <a href="#">Forgot password?</a> &nbsp;·&nbsp;
+          Don't have an account? <a href="#" onclick="switchTab('signup')">Sign up free</a>
+        </p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════════ -->
+<script>
+  // ─── THEME TOGGLE ──────────────────────────
+  const html = document.documentElement;
+  const themeToggle = document.getElementById('themeToggle');
+  const themeIcon   = document.getElementById('themeIcon');
+
+  // Load saved theme
+  const savedTheme = localStorage.getItem('pc-theme') || 'light';
+  html.setAttribute('data-theme', savedTheme);
+  themeIcon.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+
+  themeToggle.addEventListener('click', () => {
+    const current = html.getAttribute('data-theme');
+    const next    = current === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    themeIcon.textContent = next === 'dark' ? '☀️' : '🌙';
+    localStorage.setItem('pc-theme', next);
+  });
+
+  // ─── MOBILE DRAWER ─────────────────────────
+  const hamburger    = document.getElementById('hamburger');
+  const mobileDrawer = document.getElementById('mobileDrawer');
+  let drawerOpen = false;
+
+  hamburger.addEventListener('click', () => {
+    drawerOpen = !drawerOpen;
+    mobileDrawer.classList.toggle('open', drawerOpen);
+    hamburger.textContent = drawerOpen ? '✕' : '☰';
+  });
+
+  function closeDrawer() {
+    drawerOpen = false;
+    mobileDrawer.classList.remove('open');
+    hamburger.textContent = '☰';
+  }
+
+  // Close drawer on nav link clicks (mobile)
+  document.querySelectorAll('.navbar-links a').forEach(a => {
+    a.addEventListener('click', closeDrawer);
+  });
+
+  // ─── MODAL ─────────────────────────────────
+  let currentMarket = '';
+  let currentTab    = 'signup';
+
+  function openModal(tab, market) {
+    currentMarket = market || '';
+    const overlay = document.getElementById('modalOverlay');
+    const ctx     = document.getElementById('marketCtx');
+    const ctxQ    = document.getElementById('ctxQuestion');
+
+    if (market) {
+      ctx.style.display = 'flex';
+      ctxQ.textContent  = market;
+    } else {
+      ctx.style.display = 'none';
+    }
+
+    switchTab(tab || 'signup');
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function handleOverlayClick(e) {
+    if (e.target === document.getElementById('modalOverlay')) closeModal();
+  }
+
+  function switchTab(tab) {
+    currentTab = tab;
+    const signupForm  = document.getElementById('signupForm');
+    const loginForm   = document.getElementById('loginForm');
+    const tabSignup   = document.getElementById('tabSignup');
+    const tabLogin    = document.getElementById('tabLogin');
+    const title       = document.getElementById('modalTitle');
+    const subtitle    = document.getElementById('modalSubtitle');
+    const icon        = document.getElementById('modalIcon');
+
+    if (tab === 'signup') {
+      signupForm.style.display = 'block';
+      loginForm.style.display  = 'none';
+      tabSignup.classList.add('active');
+      tabLogin.classList.remove('active');
+      icon.textContent    = '🎯';
+      title.textContent   = currentMarket ? 'Sign Up to Predict' : 'Start Predicting';
+      subtitle.textContent = 'Create your free account and start earning from your predictions.';
+    } else {
+      signupForm.style.display = 'none';
+      loginForm.style.display  = 'block';
+      tabSignup.classList.remove('active');
+      tabLogin.classList.add('active');
+      icon.textContent    = '👋';
+      title.textContent   = 'Welcome Back';
+      subtitle.textContent = 'Log in to continue predicting and earning.';
+    }
+  }
+
+  // ─── VECHAIN WALLET ────────────────────────
+  async function connectVeChain() {
+    // Check for VeWorld or Sync2 (Connex)
+    if (typeof window.connex !== 'undefined') {
+      try {
+        const cert = await window.connex.vendor.sign('cert', {
+          purpose: 'identification',
+          payload: {
+            type: 'text',
+            content: 'Sign in to PredictChain'
+          }
+        }).request();
+        console.log('VeChain signed:', cert);
+        alert('VeChain wallet connected! Address: ' + cert.annex.signer);
+        closeModal();
+        // TODO: send cert to backend for verification
+      } catch (err) {
+        console.error('VeChain sign error:', err);
+        alert('Wallet connection cancelled or failed. Please try again.');
+      }
+    } else {
+      // Wallet not installed — show install prompt
+      const install = confirm(
+        'VeChain wallet not detected.\n\nInstall VeWorld (recommended) or Sync2 to connect your wallet.\n\nClick OK to visit the VeWorld download page.'
+      );
+      if (install) {
+        window.open('https://www.veworld.net/', '_blank');
+      }
+    }
+  }
+
+  function connectGoogle() {
+    // TODO: implement Google OAuth
+    alert('Google sign-in coming soon!');
+  }
+
+  // ─── CATEGORY FILTER ───────────────────────
+  function filterCat(el, cat) {
+    document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+    el.classList.add('active');
+
+    const cards = document.querySelectorAll('.market-card');
+    cards.forEach(card => {
+      if (cat === 'all' || card.dataset.cat === cat) {
+        card.style.display = 'flex';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  // ─── KEYBOARD EVENTS ───────────────────────
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      closeModal();
+      closeDrawer();
+    }
+  });
+
+  // ─── NAVBAR SCROLL EFFECT ──────────────────
+  const navbar = document.querySelector('.navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 10) {
+      navbar.style.boxShadow = 'var(--shadow-md)';
+    } else {
+      navbar.style.boxShadow = 'none';
+    }
+  });
+
+  // ─── ACTIVE NAV LINK ───────────────────────
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.navbar-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      const top = section.offsetTop - 80;
+      if (window.scrollY >= top) current = section.getAttribute('id');
+    });
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
